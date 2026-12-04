@@ -1,0 +1,26 @@
+# Build artifacts
+/bin/
+/crucible
+*.out
+*.test
+coverage.*
+
+# Internal planning notes
+DESIGN.md
+
+# Secrets, keys & local wallet material
+.env
+.env.*
+*.key
+*.pem
+*.mnemonic
+*.seed
+gnokey-home/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

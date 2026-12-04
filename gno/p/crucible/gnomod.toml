@@ -1,0 +1,2 @@
+module = "gno.land/p/crucible/fuzz"
+gno = "0.9"

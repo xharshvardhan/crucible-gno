@@ -1,0 +1,8 @@
+gno = "0.9"
+
+use = [
+    "./p/crucible",
+    "./r/crucible",
+    "./demo/safe_vault",
+    "./demo/vuln_vault",
+]

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Crucible Studio — Gno.land Property Fuzzer & Threat-Class Auditor</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --panel2: #111c33; --border: #1e293b;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --emerald: #10b981;
+    --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg,#0b1120,#0f172a); }
+  .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #1e293b; color: var(--accent); border: 1px solid #334155; font-weight: 600; }
+  main { max-width: 1260px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .controls { display: grid; grid-template-columns: 1fr 140px 110px 110px auto auto auto; gap: 10px; align-items: end; }
+  label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  input, select { width: 100%; background: #070b14; border: 1px solid #334155; color: var(--text); border-radius: 8px; padding: 9px 11px; font-size: 13px; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700; font-size: 13px; transition: opacity .15s; }
+  button:hover { opacity: 0.88; }
+  .btn-primary { background: var(--accent); color: #020617; }
+  .btn-emerald { background: var(--emerald); color: #022c22; }
+  .btn-purple { background: var(--purple); color: #1e1b4b; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .preset-btn { background: #172036; color: #cbd5e1; border: 1px solid #26344f; font-size: 12px; padding: 6px 10px; font-weight: 600; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .stat .k { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font-size: 26px; font-weight: 800; margin-top: 4px; }
+  .sev { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .sev-CRITICAL { background: rgba(239,68,68,.2); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .sev-HIGH { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+  .sev-MEDIUM { background: rgba(56,189,248,.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,.35); }
+  .sev-LOW { background: rgba(148,163,184,.18); color: #cbd5e1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  pre { background: #04070f; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12px; line-height: 1.5; color: #cbd5e1; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .status-line { font-size: 13px; color: var(--muted); min-height: 20px; }
+  @media (max-width: 960px) { .controls, .grid-4, .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>CRUCIBLE</span>
+    <span class="pill">Gno v1.8 Threat-Class Auditor + GnoVM Fuzzer</span>
+  </div>
+  <div id="health" class="status-line">Checking GnoVM...</div>
+</header>
+<main>
+  <section class="card">
+    <div class="controls">
+      <div>
+        <label>Target (Local Directory OR Live gno.land/... Path)</label>
+        <input id="target" placeholder="gno.land/r/sys/users or /path/to/realm" />
+      </div>
+      <div>
+        <label>Network</label>
+        <select id="rpc">
+          <option value="onyx">Onyx (onyx-1)</option>
+          <option value="mainnet">Mainnet (gnoland-1)</option>
+          <option value="local">Local</option>
+        </select>
+      </div>
+      <div>
+        <label>Seed</label>
+        <input id="seed" type="number" value="20261218" />
+      </div>
+      <div>
+        <label>Fuzz Runs</label>
+        <input id="runs" type="number" value="64" />
+      </div>
+      <button class="btn-primary" onclick="runAnalyze()">1. Analyze AST</button>
+      <button class="btn-purple" onclick="runSynth()">2. Synth Fuzz</button>
+      <button class="btn-emerald" onclick="runFuzz()">3. Run GnoVM</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="status-line" id="status" style="margin-top:10px;"></div>
+  </section>
+
+  <section class="grid-4" id="metrics">
+    <div class="stat"><div class="k">Security Score</div><div class="v" id="mScore">—</div></div>
+    <div class="stat"><div class="k">Findings (Crit / High)</div><div class="v" id="mFindings">—</div></div>
+    <div class="stat"><div class="k">GnoVM Fuzz Status</div><div class="v" id="mFuzz">—</div></div>
+    <div class="stat"><div class="k">Total GnoVM Gas</div><div class="v" id="mGas">—</div></div>
+  </section>
+
+  <section class="card">
+    <h3 style="margin-top:0">Gno v1.8 Threat-Class Findings</h3>
+    <div id="findingsBox"><p style="color:var(--muted)">Pick a preset or enter a live Onyx realm path and click <b>1. Analyze AST</b>.</p></div>
+  </section>
+
+  <section class="two-col">
+    <div class="card">
+      <h3 style="margin-top:0">Auto-Synthesized GnoVM Fuzz Harness</h3>
+      <pre id="synthOut">// Click "2. Synth Fuzz" to generate a revive()-aware GnoVM fuzz harness.</pre>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">GnoVM Execution &amp; On-Chain Proof-of-Fuzzing</h3>
+      <pre id="fuzzOut">// Click "3. Run GnoVM" to execute real gno test and generate a canonical SHA-256 attestation.</pre>
+    </div>
+  </section>
+</main>
+<script>
+async function init() {
+  const h = await fetch('/api/health').then(r => r.json());
+  document.getElementById('health').textContent = h.gno_bin ? `GnoVM Ready (${h.gno_bin})` : 'gno binary not found';
+  const p = await fetch('/api/presets').then(r => r.json());
+  const box = document.getElementById('presets');
+  (p.presets || []).forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'preset-btn';
+    btn.textContent = item.label;
+    btn.title = item.description;
+    btn.onclick = () => {
+      document.getElementById('target').value = item.target;
+      document.getElementById('rpc').value = item.rpc;
+      runAnalyze();
+    };
+    box.appendChild(btn);
+    if (idx === 0) {
+      document.getElementById('target').value = item.target;
+      document.getElementById('rpc').value = item.rpc;
+    }
+  });
+}
+
+function payload(extra = {}) {
+  return Object.assign({
+    target: document.getElementById('target').value.trim(),
+    rpc: document.getElementById('rpc').value,
+    seed: Number(document.getElementById('seed').value) || 20261218,
+    runs: Number(document.getElementById('runs').value) || 64,
+  }, extra);
+}
+
+function setStatus(msg) { document.getElementById('status').textContent = msg; }
+
+async function runAnalyze() {
+  setStatus('Scanning AST against 11 Gno v1.8 Threat-Class rules...');
+  const res = await fetch('/api/analyze', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload()) });
+  const data = await res.json();
+  if (!res.ok) { setStatus('Error: ' + data.error); return; }
+  const rep = data.report;
+  document.getElementById('mScore').textContent = `${rep.security_score}/100 (${rep.grade})`;
+  document.getElementById('mFindings').textContent = `${rep.summary.critical} / ${rep.summary.high}`;
+  setStatus(`Scanned ${rep.files_scanned} files (sourceHash ${rep.source_hash.slice(0,16)}…) on ${data.network || 'local'}.`);
+  const box = document.getElementById('findingsBox');
+  if (!rep.findings || rep.findings.length === 0) {
+    box.innerHTML = `<p style="color:var(--emerald);font-weight:700">Zero findings across all 11 Gno v1.8 Threat-Class rules. Entrypoints inspected: ${(rep.entrypoints||[]).length}.</p>`;
+    return;
+  }
+  let html = `<table><thead><tr><th>Rule</th><th>Severity</th><th>Location</th><th>Issue &amp; Remediation</th></tr></thead><tbody>`;
+  for (const f of rep.findings) {
+    html += `<tr><td><b>${f.rule_id}</b><br><span style="color:var(--muted);font-size:11px">${f.threat_class}</span></td>`
+      + `<td><span class="sev sev-${f.severity}">${f.severity}</span></td>`
+      + `<td><code>${f.file}:${f.line}</code></td>`
+      + `<td><b>${f.title}</b><br><code style="color:#93c5fd">${escapeHtml(f.snippet)}</code><br><span style="color:var(--muted)">${escapeHtml(f.remediation)}</span></td></tr>`;
+  }
+  html += `</tbody></table>`;
+  box.innerHTML = html;
+}
+
+async function runSynth() {
+  setStatus('Synthesizing GnoVM fuzz harness...');
+  const res = await fetch('/api/synth', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload({standalone: true})) });
+  const data = await res.json();
+  if (!res.ok) { setStatus('Error: ' + data.error); return; }
+  document.getElementById('synthOut').textContent = data.source;
+  setStatus(`Synthesized ${data.test_file} covering ${(data.functions||[]).length} crossing entrypoints.`);
+}
+
+async function runFuzz() {
+  setStatus('Executing real GnoVM `gno test -v`...');
+  const isRemote = document.getElementById('target').value.trim().startsWith('gno.land/');
+  const res = await fetch('/api/fuzz', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload({auto_synth: isRemote})) });
+  const data = await res.json();
+  if (!res.ok) { setStatus('Error: ' + data.error); return; }
+  document.getElementById('mFuzz').textContent = data.passed ? 'PASS' : 'FAIL';
+  document.getElementById('mGas').textContent = (data.total_gas || 0).toLocaleString();
+  document.getElementById('fuzzOut').textContent =
+    `Status: ${data.passed ? 'PASSED' : 'FAILED'} (${data.elapsed_ms} ms)\n` +
+    `Report SHA-256: ${data.report_hash}\n\n` +
+    `On-Chain Attestation Command:\n${data.attest_command}\n\n` +
+    `--- GnoVM Raw Output ---\n${data.raw_output}`;
+  if (data.synthesized_code) {
+    document.getElementById('synthOut').textContent = data.synthesized_code;
+  }
+  setStatus(`GnoVM run complete in ${data.elapsed_ms} ms (digest ${data.report_hash.slice(0,16)}…).`);
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+init();
+</script>
+</body>
+</html>
