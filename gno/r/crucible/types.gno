@@ -1,4 +1,4 @@
-package arena
+package crucible
 
 // Verification status constants for registered realms.
 const (

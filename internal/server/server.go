@@ -83,6 +83,12 @@ func (s *Studio) handlePresets(w http.ResponseWriter, r *http.Request) {
 			"description": "Pure Gno SplitMix64 RNG, delta-shrinker, and stateful invariant runner",
 		},
 		{
+			"label":       "Live Onyx Testnet: Crucible Arena (Score 100/100)",
+			"target":      "gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible",
+			"rpc":         "onyx",
+			"description": "Live deployed Crucible Arena realm on onyx-1 — dogfooding all 11 threat-class rules",
+		},
+		{
 			"label":       "Live Onyx Testnet: gno.land/r/sys/users",
 			"target":      "gno.land/r/sys/users",
 			"rpc":         "onyx",

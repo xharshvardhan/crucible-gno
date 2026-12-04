@@ -1,4 +1,4 @@
-package arena
+package crucible
 
 import (
 	"chain"
@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	crucible "gno.land/p/crucible/fuzz"
+	fuzz "gno.land/p/crucible/fuzz"
 )
 
 func resetArenaForTest() {
@@ -168,7 +168,7 @@ func TestEscrowConservationInvariant(cur realm, t *testing.T) {
 	realmAddr := cur.Address()
 
 	// Use Crucible's own pure-Gno SplitMix64 RNG to drive deterministic multi-actor fuzzing!
-	rng := crucible.NewRNG(0xCAFEBABE12345678)
+	rng := fuzz.NewRNG(0xCAFEBABE12345678)
 
 	assertEscrowInvariant := func(step int) {
 		var openSum int64

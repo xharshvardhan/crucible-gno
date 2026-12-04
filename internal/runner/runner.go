@@ -86,7 +86,7 @@ func ComputeCanonicalReportHash(
 // attestation to the on-chain Crucible Arena realm on Onyx Testnet.
 func BuildAttestCommand(arenaRealm, pkgPath, sourceHash string, seed uint64, runs, props, invariants int, passed bool, shrunkTrace, reportHash string) string {
 	if arenaRealm == "" {
-		arenaRealm = "gno.land/r/crucible/arena"
+		arenaRealm = "gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible"
 	}
 	passLit := "false"
 	if passed {

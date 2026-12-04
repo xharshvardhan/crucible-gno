@@ -1,4 +1,4 @@
-package arena
+package crucible
 
 import (
 	"strconv"
@@ -43,7 +43,7 @@ func renderHome() string {
 	b.WriteString("[Dashboard](/r/crucible/arena) | [Leaderboard](/r/crucible/arena:leaderboard)\n\n")
 
 	b.WriteString("## Live Metrics\n\n")
-	b.WriteString("| Realms Attested | Fuzz Reports | Total Challenges | Open Bounties | Escrowed Escrow (ugnot) |\n")
+	b.WriteString("| Realms Attested | Fuzz Reports | Total Challenges | Open Bounties | Escrowed Bounty (ugnot) |\n")
 	b.WriteString("|---:|---:|---:|---:|---:|\n")
 	b.WriteString("| " + strconv.Itoa(nRealms) +
 		" | " + strconv.Itoa(nReports) +

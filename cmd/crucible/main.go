@@ -240,7 +240,7 @@ func cmdFuzz(args []string) error {
 	seed := fs.Uint64("seed", 20261218, "deterministic seed")
 	runs := fs.Int("runs", 64, "fuzz iterations")
 	autoSynth := fs.Bool("auto-synth", false, "synthesize & run standalone harness in scratch workspace")
-	arenaRealm := fs.String("realm", "gno.land/r/crucible/arena", "Crucible Arena realm path for attestation command")
+	arenaRealm := fs.String("realm", "gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible", "Crucible Arena realm path for attestation command")
 	asJSON := fs.Bool("json", false, "output JSON")
 	if err := fs.Parse(reorderFlags(args)); err != nil {
 		return err
@@ -308,7 +308,7 @@ func cmdAttest(args []string) error {
 	invariants := fs.Int("invariants", 2, "stateful invariants tested")
 	passed := fs.Bool("passed", true, "whether campaign passed")
 	trace := fs.String("trace", "", "shrunk counterexample trace (required when passed=false)")
-	realmPath := fs.String("realm", "gno.land/r/crucible/arena", "Crucible Arena realm path")
+	realmPath := fs.String("realm", "gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible", "Crucible Arena realm path")
 	if err := fs.Parse(reorderFlags(args)); err != nil {
 		return err
 	}

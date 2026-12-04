@@ -6,6 +6,37 @@
 
 ---
 
+## Live on Gno.land Onyx Testnet (`onyx-1`)
+
+Both the pure-Gno fuzzing library (`p/.../crucible`) and the Proof-of-Fuzzing & Invariant Bounty Arena realm (`r/.../crucible`) are **deployed and seeded live on Onyx Testnet (`onyx-1`)**:
+
+| Surface | Live `gnoweb` URL |
+|---|---|
+| **Crucible Arena Dashboard** | https://onyx.testnets.gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible |
+| **Pure Gno Fuzzing Library** | https://onyx.testnets.gno.land/p/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible |
+| **Realm Verification Passport** | https://onyx.testnets.gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible:realm/gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible |
+| **Active 1 GNOT Invariant Bounty (#1)** | https://onyx.testnets.gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible:challenge/1 |
+| **Hunter Leaderboard** | https://onyx.testnets.gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible:leaderboard |
+| **Inline SVG Verification Badge** | https://onyx.testnets.gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible:badge/gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible |
+
+### Verified Onyx (`onyx-1`) On-Chain Transactions
+
+| Action | Block Height | Transaction Hash |
+|---|---:|---|
+| Deploy `gno.land/p/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible` | `1614991` | `FOf8RDnACsy197RBC5jP7oMUYldBj0F5X2+JPmm4q7k=` |
+| Deploy `gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible` | `1615046` | `6W09GZilSggsGRPhiRbQ1KVZiRkQ8Y+jyQiMrXyYhgI=` |
+| `RegisterRealm` (live Source SHA-256 `99c0d91a...`) | `1615057` | `t8gQ74gREeNwfrwJsYnzNhjO+w0oSHhEzin2P/5ktmI=` |
+| `SubmitReport` (Proof-of-Fuzzing attestation — `VERIFIED`, `100/100`) | `1615058` | `N9xJ08M28ZYeQrFgjSRIw8fygob5U7J7l0C5FHmBDWk=` |
+| `CreateChallenge` (`1000000ugnot` escrowed invariant bounty #1) | `1615059` | `vbTCCWA4M6hTLzoxrZGmfr0Dqlepk/BXeKa9/DZ/res=` |
+
+Audit our live deployed Onyx realm directly from chain via ABCI:
+```bash
+./bin/crucible analyze gno.land/r/g1syk24nl866twj9kyu7f0wvt72jg4js692f2mj5/crucible --rpc onyx
+# -> Security Score: 100/100 (Grade A+) | Critical: 0 | High: 0 | Medium: 0 | Low: 0
+```
+
+---
+
 ## Why Crucible?
 
 Run `gno test --help` on Gno `v1.8.1`:
